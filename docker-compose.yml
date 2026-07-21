@@ -1,0 +1,26 @@
+services:
+
+  chrome:
+    build:
+      context: .
+      args:
+        CHROME_VERSION: ${CHROME_VERSION}
+        CHROME_LANG: ${CHROME_LANG}
+
+    container_name: chrome
+    
+    ports:
+      - "3000:3000"
+      - "5900:5900"
+
+    environment:
+      TZ: ${TZ}
+      DISPLAY_WIDTH: ${DISPLAY_WIDTH}
+      DISPLAY_HEIGHT: ${DISPLAY_HEIGHT}
+      DISPLAY_DEPTH: ${DISPLAY_DEPTH}
+
+    volumes:
+      - ./config/profile:/config/profile
+      - ./config/downloads:/config/downloads
+
+    restart: unless-stopped
