@@ -18,6 +18,7 @@ services:
       DISPLAY_WIDTH: ${DISPLAY_WIDTH}
       DISPLAY_HEIGHT: ${DISPLAY_HEIGHT}
       DISPLAY_DEPTH: ${DISPLAY_DEPTH}
+      CHROME_PROXY: ${CHROME_PROXY:-}
 
     volumes:
       - ./config/profile:/config/profile

@@ -242,7 +242,6 @@ services:
       args:
         CHROME_VERSION: ${CHROME_VERSION}
         CHROME_LANG: ${CHROME_LANG}
-        TZ: ${TZ}
 
     container_name: chrome
 
@@ -250,8 +249,16 @@ services:
       - "3000:3000"
       - "5900:5900"
 
+    environment:
+      TZ: ${TZ}
+      DISPLAY_WIDTH: ${DISPLAY_WIDTH}
+      DISPLAY_HEIGHT: ${DISPLAY_HEIGHT}
+      DISPLAY_DEPTH: ${DISPLAY_DEPTH}
+      CHROME_PROXY: ${CHROME_PROXY:-}
+
     volumes:
-      - ./config:/config
+      - ./config/profile:/config/profile
+      - ./config/downloads:/config/downloads
 
     restart: unless-stopped
 ```
@@ -314,6 +321,32 @@ Restart the container:
 
 ```bash
 docker compose restart
+```
+
+---
+
+# Proxy Configuration
+
+Route Chrome traffic through a proxy server using `.env`:
+
+```env
+CHROME_PROXY=http://192.168.1.100:8080
+# Or for SOCKS5:
+# CHROME_PROXY=socks5://192.168.1.100:1080
+```
+
+If the proxy server is running on your host machine, connect to it using `host.docker.internal`:
+
+```env
+CHROME_PROXY=http://host.docker.internal:8888
+```
+
+*Note: To leave the proxy disabled, simply keep the `CHROME_PROXY` variable empty or commented out.*
+
+Restart the container:
+
+```bash
+docker compose up -d
 ```
 
 ---
